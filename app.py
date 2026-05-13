@@ -1,3 +1,12 @@
+"""
+=========================================================
+SINAPI Dashboard Pro
+Criado por: João Luiz (joaoprefeitura)
+Ano: 2026
+Repositório original: https://github.com/joaoprefeitura/Sinapi-dashboard
+Todos os direitos reservados.
+=========================================================
+"""
 import streamlit as st
 import pandas as pd
 import openpyxl
@@ -59,9 +68,8 @@ def carregar_dados_upload(uploaded_file):
                             row_excel = i + 11
                             val_celula = str(ws.cell(row=row_excel, column=2).value).strip()
                             
-                            # VERIFICAÇÃO CORRIGIDA: Aceita HYPERLINK (inglês) ou HIPERLINK (português)
+                            # Verifica tanto HIPERLINK quanto HYPERLINK
                             if val_celula.upper().startswith('=HIPERLINK') or val_celula.upper().startswith('=HYPERLINK'):
-                                # Pega o que está depois da última vírgula ou ponto-e-vírgula antes de fechar o parêntese
                                 match = re.search(r'[;,]\s*"?([^";,)]+)"?\s*\)$', val_celula)
                                 if match:
                                     val_celula = match.group(1).strip()
@@ -72,7 +80,6 @@ def carregar_dados_upload(uploaded_file):
                                 
                             codigos_reais.append(val_celula)
                             
-                        # Atualiza a coluna do dataframe com os códigos perfeitamente limpos
                         df["Código"] = codigos_reais
                         dados[aba] = df
         return dados
@@ -156,6 +163,10 @@ def main():
                 st.download_button("📂 Baixar CSV", csv, "extração_sinapi.csv", "text/csv")
     else:
         st.info("👋 Olá! Clique no botão à esquerda para carregar a sua planilha SINAPI (.xlsx) e começar.")
+
+    # --- ASSINATURA NA BARRA LATERAL ---
+    st.sidebar.divider()
+    st.sidebar.caption("© 2026 | Desenvolvido por **João Luiz - Engenheiro Civil (joaoluiz@outlook.com)**")
 
 if __name__ == "__main__":
     main()
